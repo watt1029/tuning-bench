@@ -1,0 +1,10 @@
+# 临时工作文件，不入库
+.tmp-doc-edit/
+.tmp-tool-results/
+
+# Python
+__pycache__/
+*.pyc
+
+# 评测运行时工作区（可由 run_task.py 重建）
+tuning-bench/results/*/ws_*/

@@ -1,0 +1,28 @@
+{
+  "metric": "rps",
+  "n": 10,
+  "median": 968.2629539277625,
+  "mean": 968.1056255444053,
+  "stdev": 20.11880950823961,
+  "cv": 0.020781626485153398,
+  "ci90_half": 11.661777298404468,
+  "rciw90": 0.024091952346308444,
+  "iter_scale": 1,
+  "warmup_rounds": 10,
+  "warmup_converged": false,
+  "checksum_consistent": true,
+  "samples": [
+    956.8984270841718,
+    971.1704740640731,
+    927.8124497850537,
+    987.9559573193326,
+    995.4418101651992,
+    962.5541870002567,
+    965.3554337914518,
+    989.2239219522455,
+    952.5291624915808,
+    972.1144317906871
+  ],
+  "cmd": "taskset -c 0,1 python3 /home/user/Doubao/chats/38459556511703554/tuning-bench/tasks/nginx-l3-001/workloads/loadgen.py --path /big.bin --concurrency 32 --procs 4 --duration 2",
+  "timestamp": "2026-12-15T12:51:22+0800"
+}

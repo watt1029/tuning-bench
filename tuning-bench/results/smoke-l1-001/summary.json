@@ -1,0 +1,56 @@
+{
+  "task": "smoke-l1-001",
+  "metric": "runtime_s",
+  "direction": "lower",
+  "mde": 0.05,
+  "fingerprint": {
+    "hostname": "vefaas-1wcghcwd-dq1joay7bl-dcgc6f80iknbddrp62v0-sandbox",
+    "kernel": "6.6.95.bck.4-rc6-amd64",
+    "arch": "x86_64",
+    "cpu_model": "AMD EPYC 9Y24 96-Core Processor",
+    "nproc": 4,
+    "mem_total_kb": 8323736,
+    "python": "3.12.11",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nginx": "nginx version: nginx/1.18.0 (Ubuntu)",
+    "governor": null,
+    "aslr": "2",
+    "timestamp": "2026-12-15T12:43:22+0800"
+  },
+  "hidden_tests": {
+    "base": {
+      "passed": true,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.024s\n\nOK\n"
+    },
+    "expert": {
+      "passed": true,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.005s\n\nOK\n"
+    }
+  },
+  "variants": {
+    "workload": {
+      "expert_vs_base": {
+        "speedup": 35.795605522346534,
+        "ci90": [
+          35.068395570875886,
+          36.58760263095364
+        ],
+        "significant": true
+      }
+    },
+    "holdout_workload": {
+      "expert_vs_base": {
+        "speedup": 77.84303669796188,
+        "ci90": [
+          76.4034528119075,
+          80.28679022022034
+        ],
+        "significant": true
+      }
+    }
+  }
+}

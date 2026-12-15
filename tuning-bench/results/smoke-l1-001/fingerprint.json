@@ -1,0 +1,14 @@
+{
+  "hostname": "vefaas-1wcghcwd-dq1joay7bl-dcgc6f80iknbddrp62v0-sandbox",
+  "kernel": "6.6.95.bck.4-rc6-amd64",
+  "arch": "x86_64",
+  "cpu_model": "AMD EPYC 9Y24 96-Core Processor",
+  "nproc": 4,
+  "mem_total_kb": 8323736,
+  "python": "3.12.11",
+  "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "nginx": "nginx version: nginx/1.18.0 (Ubuntu)",
+  "governor": null,
+  "aslr": "2",
+  "timestamp": "2026-12-15T12:43:22+0800"
+}

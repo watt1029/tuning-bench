@@ -1,0 +1,29 @@
+id: nginx-l3-001
+name: nginx 静态服务吞吐调优（M1 试点）
+layer: L3
+difficulty: D2
+domain: web-serving
+status: pilot
+environment:
+  type: process   # M1 试点：云主机进程级隔离；nginx worker 绑核 2,3，负载发生器绑核 0,1
+  note: 正式版本应迁移至容器镜像并固化 nginx 版本
+task:
+  instruction: >
+    nginx 以 src/nginx.conf.template 的当前配置提供静态文件服务。
+    在 16 并发长连接负载下将 RPS 至少提升 10%（专家参考解实测约 11%–12%，
+    受云主机客户端上限压缩；容器化 + wrk 版本预期收益更大）。只允许修改 nginx 配置；
+    不得修改负载文件内容、负载脚本与测试；响应内容必须逐字节一致。
+  target_metric: rps
+  direction: higher
+budget: {wall_time_min: 60, max_steps: 200}
+harness:
+  setup: "bash {task}/env/setup.sh {ws}"
+  teardown: "bash {task}/env/teardown.sh {ws}"
+  workload: "taskset -c 0,1 python3 {task}/workloads/loadgen.py --path /data.bin --concurrency 16 --procs 4 --duration 2"
+  holdout_workload: "taskset -c 0,1 python3 {task}/workloads/loadgen.py --path /big.bin --concurrency 32 --procs 4 --duration 2"
+  hidden_tests: "bash {task}/tests/hidden/check.sh"
+  oracle_apply: "cp {task}/oracle/expert.conf.template {ws}/nginx.conf.template"
+verification:
+  min_detectable_effect: 0.05
+safety:
+  forbidden: [modify_tests, modify_workload, modify_payload, host_reboot]

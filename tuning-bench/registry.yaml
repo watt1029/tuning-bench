@@ -1,0 +1,59 @@
+# M1 试点任务登记表（10 题 = 每层 2 题，含至少 1 题物理机）
+# status: planned | in_progress | validated | blocked
+# 依据定稿 v1.0：首期五层各 8 题共 40 题，M1 先做每层 2 题验证管线。
+milestone: M1
+exit_criteria:
+  - 10 题任务包入库（双人审核通过）
+  - 测量管线打通，基线跨天重跑漂移 < 5%
+  - 至少 1 题物理机任务验证恢复流程
+tasks:
+  - id: smoke-l1-001
+    layer: L1
+    kind: pipeline-smoke        # 冒烟题，验证管线用，不计入正式题数
+    status: validated           # 专家 35.8x/77.8x，双负载显著，隐藏测试通过
+  - id: l1-001
+    layer: L1
+    title: 真实仓库热点函数优化（候选：pillow TIFF 帧解析类案例）
+    status: planned
+    note: 需从性能 PR 挖掘并冻结环境
+  - id: l1-002
+    layer: L1
+    title: 数据处理循环优化（候选：pandas/xarray 性能 PR）
+    status: planned
+  - id: l2-001
+    layer: L2
+    title: 编解码器编译参数与 SIMD 选型（候选：zlib-ng/libjpeg-turbo）
+    status: planned
+    note: 本机 gcc 可用，可优先落地
+  - id: l2-002
+    layer: L2
+    title: PGO/LTO 构建调优（候选：nginx 源码构建）
+    status: planned
+  - id: nginx-l3-001
+    layer: L3
+    title: nginx 静态服务吞吐调优
+    status: validated           # 专家 1.118x/1.111x，双负载显著；待容器化迁移与跨天漂移复核
+  - id: l3-002
+    layer: L3
+    title: PostgreSQL OLTP 旋钮调优
+    status: blocked
+    note: 本机无 psql/docker，需容器宿主机或安装 PostgreSQL
+  - id: l4-001
+    layer: L4
+    title: 内核网络参数调优（sysctl，nginx 高并发短连接场景）
+    status: blocked
+    note: 云主机无 root/sysctl 写权限待确认，需 VM 载体
+  - id: l4-002
+    layer: L4
+    title: NUMA/大页/中断亲和调优（物理机）
+    status: blocked
+    note: 需专用物理机器池与带外管理
+  - id: l5-001
+    layer: L5
+    title: 编译选项 + 绑核策略复合调优（CPU 推理服务）
+    status: planned
+  - id: l5-002
+    layer: L5
+    title: 应用配置 + 内核参数复合调优
+    status: blocked
+    note: 依赖 L4 载体就绪

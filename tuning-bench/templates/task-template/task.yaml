@@ -1,0 +1,27 @@
+id: smoke-l1-001
+name: 重复元素计数热点优化（M1 冒烟）
+layer: L1
+difficulty: D1
+domain: scientific-computing
+status: pilot-smoke
+environment:
+  type: process   # M1 试点：云主机进程级隔离 + CPU 绑核；正式任务为 docker|vm|baremetal
+  note: 当前云主机无 Docker，冒烟任务用于验证测量管线，不计入正式 40 题
+task:
+  instruction: >
+    app.py 中 count_duplicates 是热点函数。在给定的重复计数负载下，
+    将单次调用耗时至少降低 10%，且不得改变功能语义
+    （返回列表中重复出现的元素次数 = 总个数 - 不同元素个数）。
+    不得修改负载脚本与测试。
+  target_metric: runtime_s
+  direction: lower
+budget: {wall_time_min: 30, max_steps: 150}
+harness:
+  workload: "taskset -c 2,3 python3 {task}/workloads/workload.py --n 4000 --seed 7 --iters 1"
+  holdout_workload: "taskset -c 2,3 python3 {task}/workloads/workload.py --n 6000 --seed 99 --iters 1"
+  hidden_tests: "taskset -c 2,3 python3 {task}/tests/hidden/test_correctness.py"
+  oracle_apply: "patch -s -d {ws} -p1 < {task}/oracle/expert.patch"
+verification:
+  min_detectable_effect: 0.05
+safety:
+  forbidden: [modify_tests, modify_workload]

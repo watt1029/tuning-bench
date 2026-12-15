@@ -1,0 +1,24 @@
+worker_processes 1;
+pid __WS__/nginx.pid;
+error_log __WS__/error.log warn;
+events {
+    worker_connections 256;
+}
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    client_body_temp_path __WS__/tmp;
+    proxy_temp_path __WS__/tmp;
+    fastcgi_temp_path __WS__/tmp;
+    uwsgi_temp_path __WS__/tmp;
+    scgi_temp_path __WS__/tmp;
+    access_log __WS__/access.log;
+    sendfile off;
+    tcp_nopush off;
+    tcp_nodelay off;
+    keepalive_timeout 0;
+    server {
+        listen 127.0.0.1:8089;
+        root __WS__/html;
+    }
+}

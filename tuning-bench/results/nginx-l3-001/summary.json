@@ -1,0 +1,56 @@
+{
+  "task": "nginx-l3-001",
+  "metric": "rps",
+  "direction": "higher",
+  "mde": 0.05,
+  "fingerprint": {
+    "hostname": "vefaas-1wcghcwd-dq1joay7bl-dcgc6f80iknbddrp62v0-sandbox",
+    "kernel": "6.6.95.bck.4-rc6-amd64",
+    "arch": "x86_64",
+    "cpu_model": "AMD EPYC 9Y24 96-Core Processor",
+    "nproc": 4,
+    "mem_total_kb": 8323736,
+    "python": "3.12.11",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "nginx": "nginx version: nginx/1.18.0 (Ubuntu)",
+    "governor": null,
+    "aslr": "2",
+    "timestamp": "2026-12-15T12:47:12+0800"
+  },
+  "hidden_tests": {
+    "base": {
+      "passed": true,
+      "rc": 0,
+      "stdout": "hidden tests passed\n",
+      "stderr": ""
+    },
+    "expert": {
+      "passed": true,
+      "rc": 0,
+      "stdout": "hidden tests passed\n",
+      "stderr": ""
+    }
+  },
+  "variants": {
+    "workload": {
+      "expert_vs_base": {
+        "speedup": 1.1182725837403777,
+        "ci90": [
+          1.1001829275396193,
+          1.1690196286896513
+        ],
+        "significant": true
+      }
+    },
+    "holdout_workload": {
+      "expert_vs_base": {
+        "speedup": 1.1108563461331793,
+        "ci90": [
+          1.082287988792534,
+          1.1306832266722453
+        ],
+        "significant": true
+      }
+    }
+  }
+}
